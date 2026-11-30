@@ -439,7 +439,7 @@ function Formulario({
               )}
             </div>
             <div className="flex flex-wrap justify-center gap-2">
-              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-borde bg-white px-4 text-sm font-semibold text-tinta hover:bg-crema">
+              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-borde bg-superficie px-4 text-sm font-semibold text-tinta hover:bg-crema">
                 <ImageUp className="size-4" aria-hidden />
                 {fotoActual ? 'Cambiar foto' : 'Subir foto'}
                 <input

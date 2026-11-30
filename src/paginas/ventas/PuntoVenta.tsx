@@ -426,7 +426,7 @@ export default function PuntoVenta() {
                     aria-pressed={categoriaId === c.id}
                     className={cn(
                       'shrink-0 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors',
-                      categoriaId === c.id ? 'border-tinta bg-tinta text-white' : 'border-borde text-tinta-suave hover:border-marca hover:bg-marca-claro',
+                      categoriaId === c.id ? 'border-tinta bg-tinta text-crema' : 'border-borde text-tinta-suave hover:border-marca hover:bg-marca-claro',
                     )}
                   >
                     {c.nombre}
@@ -755,7 +755,7 @@ export default function PuntoVenta() {
                     onClick={() => setCondicion(c)}
                     className={cn(
                       'h-9 rounded-lg text-sm font-semibold transition-colors',
-                      condicion === c ? 'bg-white text-tinta shadow-sm' : 'text-tinta-suave hover:text-tinta',
+                      condicion === c ? 'bg-superficie text-tinta shadow-sm' : 'text-tinta-suave hover:text-tinta',
                     )}
                   >
                     {c === 'CONTADO' ? 'Contado' : 'Crédito (fiado)'}
@@ -787,7 +787,7 @@ export default function PuntoVenta() {
                         key={monto}
                         type="button"
                         onClick={() => setPagos([{ metodoPago: 'EFECTIVO', monto: monto.toFixed(2), numeroOperacion: '' }])}
-                        className="rounded-lg border border-borde bg-white px-2.5 py-1 font-mono text-sm font-semibold text-tinta hover:border-marca hover:bg-marca-claro"
+                        className="rounded-lg border border-borde bg-superficie px-2.5 py-1 font-mono text-sm font-semibold text-tinta hover:border-marca hover:bg-marca-claro"
                       >
                         {i === 0 ? 'Exacto' : `S/ ${monto}`}
                       </button>

@@ -165,9 +165,9 @@ function VistaPrevia({ resultado }: { resultado: ImportacionResponse }) {
             <AlertTriangle className="size-4" aria-hidden />
             {errores.length === 1 ? 'Hay 1 error' : `Hay ${errores.length} errores`}: corrige el Excel y vuelve a subirlo. No se guardó nada.
           </p>
-          <div className="mt-2 max-h-56 overflow-auto rounded-lg bg-white">
+          <div className="mt-2 max-h-56 overflow-auto rounded-lg bg-superficie">
             <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-white text-left text-xs uppercase text-tinta-suave">
+              <thead className="sticky top-0 bg-superficie text-left text-xs uppercase text-tinta-suave">
                 <tr>
                   <th className="px-3 py-2">Fila</th>
                   <th className="px-3 py-2">Código</th>
@@ -203,7 +203,7 @@ function VistaPrevia({ resultado }: { resultado: ImportacionResponse }) {
       {productos.length > 0 && (
         <div className="max-h-72 overflow-auto rounded-xl border border-borde">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-white text-left text-xs uppercase text-tinta-suave">
+            <thead className="sticky top-0 bg-superficie text-left text-xs uppercase text-tinta-suave">
               <tr>
                 <th className="px-3 py-2">Código</th>
                 <th className="px-3 py-2">Producto</th>

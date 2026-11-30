@@ -66,7 +66,7 @@ export function MosaicoProductos({ productos, tiendaId, stockDe, onAgregar, onAg
                 disabled={presentaciones.length === 0}
                 aria-label={`Elegir ${producto.nombre}`}
                 className={cn(
-                  'relative flex h-full w-full flex-col overflow-hidden rounded-xl border-2 bg-white text-left transition',
+                  'relative flex h-full w-full flex-col overflow-hidden rounded-xl border-2 bg-superficie text-left transition',
                   'hover:border-marca hover:shadow-md focus-visible:border-marca disabled:opacity-50',
                   agregado === producto.id ? 'border-exito' : 'border-borde',
                 )}

@@ -207,7 +207,7 @@ function PanelAsistente({ lugar, tamano, mensajes, preguntar, enviar, nuevaConve
       role="dialog"
       aria-label={nombre}
       style={{ left: lugar.x, top: lugar.y, width: tamano.ancho, height: tamano.alto }}
-      className="fixed z-40 flex flex-col overflow-hidden rounded-2xl border border-borde bg-white shadow-2xl"
+      className="fixed z-40 flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie shadow-2xl"
     >
       <header className="flex items-center gap-3 bg-lateral px-4 py-3 text-white">
         <Cara className="size-11" />
@@ -247,7 +247,7 @@ function PanelAsistente({ lugar, tamano, mensajes, preguntar, enviar, nuevaConve
           </div>
         )}
         {datos?.configurado && (
-          <div className="rounded-xl bg-white p-3 text-sm text-tinta shadow-xs">
+          <div className="rounded-xl bg-superficie p-3 text-sm text-tinta shadow-xs">
             {mensajes.length === 0 && <img src={BIENVENIDA} alt="Mascota del asistente saludando" className="mx-auto mb-3 w-48 rounded-xl" />}
             <p>{datos.saludo}</p>
             {mensajes.length === 0 && (
@@ -272,7 +272,7 @@ function PanelAsistente({ lugar, tamano, mensajes, preguntar, enviar, nuevaConve
             <div
               className={cn(
                 'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm',
-                m.rol === 'USUARIO' ? 'rounded-br-sm bg-lateral text-white' : 'rounded-bl-sm bg-white text-tinta shadow-xs',
+                m.rol === 'USUARIO' ? 'rounded-br-sm bg-lateral text-white' : 'rounded-bl-sm bg-superficie text-tinta shadow-xs',
               )}
               data-testid={m.rol === 'USUARIO' ? 'mensaje-usuario' : 'mensaje-asistente'}
             >
@@ -297,7 +297,7 @@ function PanelAsistente({ lugar, tamano, mensajes, preguntar, enviar, nuevaConve
 
       {datos?.configurado && (
         <form
-          className="border-t border-borde bg-white p-3"
+          className="border-t border-borde bg-superficie p-3"
           onSubmit={(e) => {
             void handleSubmit((d) => {
               enviar(d.pregunta)

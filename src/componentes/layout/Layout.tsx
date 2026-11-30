@@ -5,6 +5,7 @@ import { cn } from '@/componentes/ui/cn'
 import { Modal } from '@/componentes/ui/Modal'
 import { Asistente } from './Asistente'
 import { BarraLateral } from './BarraLateral'
+import { BotonTema } from './BotonTema'
 import { BusquedaGlobal } from './BusquedaGlobal'
 import { CampanaAlertas } from './CampanaAlertas'
 import { ControlZoom } from './ControlZoom'
@@ -48,7 +49,7 @@ export function Layout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-borde bg-white px-4 lg:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-borde bg-superficie px-4 lg:px-6">
           <button
             type="button"
             onClick={alternarMenu}
@@ -63,6 +64,7 @@ export function Layout() {
           </div>
           <div className="ml-auto flex items-center gap-2">
             <ControlZoom />
+            <BotonTema />
             <IndicadorConexion />
             <CampanaAlertas />
           </div>

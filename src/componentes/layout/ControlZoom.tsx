@@ -14,7 +14,7 @@ export function ControlZoom() {
   }
 
   return (
-    <div className="flex items-center rounded-xl border border-borde bg-white" role="group" aria-label="Tamaño de la letra">
+    <div className="flex items-center rounded-xl border border-borde bg-superficie" role="group" aria-label="Tamaño de la letra">
       <button type="button" className={claseBoton} onClick={() => cambiar(alejar(nivel))} disabled={nivel === ZOOM_MINIMO} aria-label="Achicar la letra" title="Achicar la letra">
         <ZoomOut className="size-5" aria-hidden />
       </button>

@@ -24,7 +24,8 @@
   --color-lateral-hover: #1f1f1f;
   --color-lateral-texto: #c4c4c4;
 
-  /* Fondos y bordes */
+  /* Fondos y bordes. Superficie: tarjetas, tablas, campos y ventanas (blanco en el tema claro) */
+  --color-superficie: #ffffff;
   --color-crema: #fafafa;
   --color-beige: #f0f0f0;
   --color-borde: #e5e5e5;
@@ -44,6 +45,35 @@
   --color-peligro-claro: #fdecec;
   --color-info: #2563eb;
   --color-info-claro: #e8effd;
+}
+
+/*
+ * Modo oscuro: las mismas variables con otros valores. Se activa con <html data-tema="oscuro"> (ver
+ * src/logica/tema.ts). El amarillo de la marca no cambia; la barra lateral ya es oscura en los dos temas.
+ */
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --color-marca-claro: #3a3108;
+  --color-marca-texto: #f5c400;
+  --color-lateral: #0a0a0a;
+  --color-lateral-activo: #2b2507;
+  --color-lateral-hover: #171717;
+  --color-superficie: #1a1a1a;
+  --color-crema: #111111;
+  --color-beige: #242424;
+  --color-borde: #2e2e2e;
+  --color-borde-fuerte: #404040;
+  --color-tinta: #f2f2f2;
+  --color-tinta-suave: #bdbdbd;
+  --color-tinta-tenue: #8f8f8f;
+  --color-exito: #4ade80;
+  --color-exito-claro: #12301d;
+  --color-alerta: #fbbf24;
+  --color-alerta-claro: #3a2a08;
+  --color-peligro: #f87171;
+  --color-peligro-claro: #3a1616;
+  --color-info: #60a5fa;
+  --color-info-claro: #13233f;
 }
 
 @layer base {
