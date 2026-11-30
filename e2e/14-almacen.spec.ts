@@ -46,7 +46,7 @@ test('El almacenero ve qué comprar, el valor del inventario y guarda dónde est
   await page.getByRole('navigation', { name: 'Menú principal' }).getByRole('link', { name: 'Inventario' }).click()
   await page.getByLabel('Buscar en el inventario').fill(`ALM-${sufijo}`)
   await page.getByRole('button', { name: `Ubicar ${nombre}` }).click()
-  await page.getByLabel('Pasillo, estante o lugar').fill('Pasillo 2 - Estante C')
+  await page.getByLabel('Otro lugar (texto libre)').fill('Pasillo 2 - Estante C')
   await page.getByRole('dialog', { name: 'Ubicación en el almacén' }).getByRole('button', { name: 'Guardar' }).click()
   await expect(page.getByRole('row').filter({ hasText: nombre })).toContainText('Pasillo 2 - Estante C')
 })

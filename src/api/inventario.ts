@@ -15,6 +15,8 @@ import type {
   TipoMovimiento,
   TrasladoRequest,
   TrasladoResponse,
+  MapaAlmacenResponse,
+  UbicacionFisicaRequest,
 } from './tipos'
 
 export interface FiltroStock extends Paginacion {
@@ -59,8 +61,11 @@ export const inventarioApi = {
   definirMinimo: (datos: StockMinimoRequest) =>
     http.put<StockResponse>('/inventario/stock/minimo', datos).then((r) => r.data),
   /** Donde esta el producto dentro de la ubicacion (ADMIN o ALMACENERO en su almacen) */
-  definirUbicacionFisica: (datos: { productoId: number; ubicacionId: number; ubicacionFisica: string | null }) =>
+  definirUbicacionFisica: (datos: UbicacionFisicaRequest) =>
     http.put<StockResponse>('/inventario/stock/ubicacion-fisica', datos).then((r) => r.data),
+  /** Mapa de una ubicacion (sin ubicacionId: la del usuario o el primer almacen). Lo ve cualquier usuario. */
+  mapa: (ubicacionId?: number) =>
+    http.get<MapaAlmacenResponse>('/inventario/mapa', { params: { ubicacionId } }).then((r) => r.data),
   ajustar: (datos: AjusteRequest) => http.post<KardexResponse[]>('/inventario/ajustes', datos).then((r) => r.data),
   inventarioInicial: (datos: InventarioInicialRequest) =>
     http.post<KardexResponse[]>('/inventario/inicial', datos).then((r) => r.data),

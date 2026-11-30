@@ -368,8 +368,46 @@ export interface StockResponse {
   cantidad: number
   stockMinimo: number
   bajo: boolean
-  /** Donde esta el producto dentro de la ubicacion, Ej: "Pasillo 3 - Estante B" */
+  /** Donde esta el producto dentro de la ubicacion, Ej: "Pasillo Rojo, estante 3, arriba" */
   ubicacionFisica: string | null
+  /** Lugar en el mapa del almacen (null si solo tiene texto libre o nada) */
+  pasillo: PasilloAlmacen | null
+  estante: number | null
+  nivel: number | null
+}
+
+/** Pasillos del mapa del almacen, en el orden de la entrada (ver src/logica/mapaAlmacen.ts). */
+export type PasilloAlmacen = 'ROJO' | 'AZUL' | 'VERDE' | 'NARANJA'
+
+export interface LugarEnMapa {
+  productoId: number
+  codigo: string
+  nombre: string
+  unidadBase: UnidadBase
+  cantidad: number
+  pasillo: PasilloAlmacen
+  estante: number
+  nivel: number
+  imagenUrl: string | null
+}
+
+export interface MapaAlmacenResponse {
+  ubicacionId: number
+  ubicacionNombre: string
+  pasillos: PasilloAlmacen[]
+  estantes: number
+  niveles: number
+  productos: LugarEnMapa[]
+}
+
+/** Ubicar en el mapa (pasillo, estante y nivel juntos) o solo con texto libre. */
+export interface UbicacionFisicaRequest {
+  productoId: number
+  ubicacionId: number
+  ubicacionFisica?: string | null
+  pasillo?: PasilloAlmacen | null
+  estante?: number | null
+  nivel?: number | null
 }
 
 export interface StockMinimoRequest {

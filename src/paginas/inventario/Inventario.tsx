@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ClipboardCheck, ClipboardPlus, MapPin, SlidersHorizontal, Target } from 'lucide-react'
+import { ClipboardCheck, ClipboardPlus, Map as IconoMapa, MapPin, SlidersHorizontal, Target } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { inventarioApi } from '@/api/inventario'
 import type { StockResponse, TipoAjuste } from '@/api/tipos'
@@ -163,7 +163,20 @@ export default function Inventario() {
                 <Td>
                   {s.bajo ? <Insignia tono="peligro">Stock bajo</Insignia> : <Insignia tono="exito">Normal</Insignia>}
                 </Td>
-                <Td className="text-sm text-tinta-suave">{s.ubicacionFisica ?? '—'}</Td>
+                <Td className="text-sm text-tinta-suave">
+                  {s.pasillo ? (
+                    <Link
+                      to={`/mapa-almacen?ubicacion=${s.ubicacionId}&producto=${s.productoId}`}
+                      className="inline-flex items-center gap-1 font-semibold text-marca-texto hover:underline"
+                      title="Ver cómo llegar en el mapa del almacén"
+                    >
+                      <IconoMapa className="size-4 shrink-0" aria-hidden />
+                      {s.ubicacionFisica}
+                    </Link>
+                  ) : (
+                    (s.ubicacionFisica ?? '—')
+                  )}
+                </Td>
                 {conAcciones && (
                   <Td alinear="derecha">
                     <div className="flex justify-end gap-1">
@@ -469,10 +482,17 @@ function ModalUbicacionFisica({ stock, onCerrar }: { stock: StockResponse; onCer
     >
       <form onSubmit={enviar} className="flex flex-col gap-4" noValidate>
         {guardar.error && <MensajeError error={guardar.error} />}
+        <p className="rounded-lg bg-marca-claro px-3 py-2 text-sm">
+          Para que salga en el mapa con el camino desde la puerta, ubícalo en el{' '}
+          <Link to={`/mapa-almacen?ubicacion=${stock.ubicacionId}`} className="font-semibold underline">
+            Mapa del almacén
+          </Link>
+          . Aquí puedes escribir un lugar que no está en el mapa (Ej: vitrina del mostrador).
+        </p>
         <CampoTexto
-          etiqueta="Pasillo, estante o lugar"
-          placeholder="Pasillo 3 - Estante B"
-          ayuda="Déjelo vacío para quitar la ubicación."
+          etiqueta="Otro lugar (texto libre)"
+          placeholder="Vitrina del mostrador"
+          ayuda={stock.pasillo ? 'Al guardar un texto, el producto sale del mapa. Déjelo vacío para quitar la ubicación.' : 'Déjelo vacío para quitar la ubicación.'}
           maxLength={40}
           error={errors.ubicacionFisica?.message}
           {...register('ubicacionFisica')}

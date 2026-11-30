@@ -18,6 +18,7 @@ const PERMISO_RUTA: Record<string, Permiso> = {
   '/inventario': 'inventario.ver',
   '/movimientos/traslados/nuevo': 'traslados.enviar',
   '/inventario/conteo': 'inventario.ajustar',
+  '/mapa-almacen': 'inventario.ver',
 }
 
 describe('guía de primeros pasos', () => {

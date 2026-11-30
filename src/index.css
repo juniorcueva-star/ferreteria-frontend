@@ -103,3 +103,10 @@
     outline-offset: 2px;
   }
 }
+
+/* Camino del mapa del almacen: los guiones avanzan hacia el estante */
+@keyframes ruta {
+  to {
+    stroke-dashoffset: -24;
+  }
+}

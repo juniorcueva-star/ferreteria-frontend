@@ -32,6 +32,7 @@ export const PASOS: Record<Rol, PasoGuia[]> = {
   ],
   ALMACENERO: [
     { id: 'inventario', titulo: 'Revisa el inventario', detalle: 'Mira el stock del almacén y lo que llegó a su mínimo.', ruta: '/inventario', accion: 'Ir a Inventario' },
+    { id: 'mapa', titulo: 'Ubica los productos en el mapa', detalle: 'Elige pasillo de color, estante y nivel: así cualquiera los encuentra desde la puerta.', ruta: '/mapa-almacen', accion: 'Ir al mapa' },
     { id: 'compra', titulo: 'Registra una compra', detalle: 'Lo que llega del proveedor entra al stock con su costo.', ruta: '/compras/nueva', accion: 'Registrar una compra' },
     { id: 'reposicion', titulo: 'Atiende los pedidos de las tiendas', detalle: 'Cada pedido se convierte en un traslado al atenderlo.', ruta: '/reposicion', accion: 'Ir a Reposición' },
     { id: 'traslado', titulo: 'Envía un traslado', detalle: 'Manda mercadería a una tienda; la tienda la recibe en el sistema.', ruta: '/movimientos/traslados/nuevo', accion: 'Nuevo traslado' },
