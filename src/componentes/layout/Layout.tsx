@@ -1,6 +1,7 @@
-import { CircleHelp, Menu } from 'lucide-react'
+import { CircleHelp, Compass, Menu } from 'lucide-react'
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import { GuiaEnAyuda } from '@/componentes/guia/GuiaPrimerosPasos'
 import { cn } from '@/componentes/ui/cn'
 import { Modal } from '@/componentes/ui/Modal'
 import { Asistente } from './Asistente'
@@ -84,7 +85,13 @@ export function Layout() {
       >
         <CircleHelp className="size-5" aria-hidden />
       </button>
-      <Modal abierto={ayuda} onCerrar={() => setAyuda(false)} titulo="Ayuda rápida">
+      <Modal abierto={ayuda} onCerrar={() => setAyuda(false)} titulo="Ayuda rápida" ancho="lg">
+        <h3 className="mb-3 flex items-center gap-2 font-bold">
+          <Compass className="size-5 text-marca-texto" aria-hidden />
+          Guía de primeros pasos
+        </h3>
+        <GuiaEnAyuda alIr={() => setAyuda(false)} />
+        <h3 className="mt-6 mb-2 font-bold">Consejos</h3>
         <ul className="list-disc space-y-2 pl-5 text-sm text-tinta">
           <li>El selector de arriba indica la ubicación con la que trabajas. Solo el administrador puede cambiarla.</li>
           <li>“Sincronizado” indica que hay conexión con el servidor. Si dice “Sin conexión”, revisa que el backend esté encendido.</li>

@@ -16,6 +16,7 @@ import { comprasApi } from '@/api/compras'
 import { trasladosApi } from '@/api/inventario'
 import { reportesApi } from '@/api/reportes'
 import { useUsuario } from '@/auth/contexto'
+import { TarjetaPrimerosPasos } from '@/componentes/guia/GuiaPrimerosPasos'
 import { tienePermiso } from '@/auth/permisos'
 import { cn } from '@/componentes/ui/cn'
 import { EncabezadoPagina } from '@/componentes/ui/EncabezadoPagina'
@@ -91,6 +92,7 @@ export default function Inicio() {
         titulo={`${saludo()}, ${usuario.nombres.split(' ')[0]}`}
         subtitulo={`Resumen de hoy, ${fecha(hoy)} · ${seleccionada?.nombre ?? 'Todas las ubicaciones'}`}
       />
+      <TarjetaPrimerosPasos />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {venden && (
