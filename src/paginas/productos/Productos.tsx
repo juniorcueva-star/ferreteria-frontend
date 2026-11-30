@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { CheckSquare, Download, FileText, Pencil, Plus, Power, Printer, Tags, X } from 'lucide-react'
+import { CheckSquare, Download, FileSpreadsheet, FileText, Pencil, Plus, Power, Printer, Tags, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { productosApi } from '@/api/catalogo'
@@ -29,6 +29,7 @@ import { presentacionPrincipal, presentacionesActivas, textoChip } from '@/logic
 import { alternar, alternarPagina, textoAccionLote, todosSeleccionados } from '@/logica/seleccion'
 import { ofertaVigente } from '@/logica/precioMayor'
 import { ModalEtiquetas } from './ModalEtiquetas'
+import { ModalImportar } from './ModalImportar'
 
 type FiltroEstado = '' | 'activos' | 'inactivos'
 
@@ -53,6 +54,7 @@ export default function Productos() {
   const puedeEtiquetas = usePermiso('inventario.ajustar')
   const puedeSeleccionar = puedeEditar || puedeEtiquetas
   const [etiquetas, setEtiquetas] = useState(false)
+  const [importando, setImportando] = useState(false)
   const { visibles, todas } = useUbicacion()
   const [parametros] = useSearchParams()
   const [texto, setTexto] = useState(parametros.get('texto') ?? '')
@@ -161,6 +163,11 @@ export default function Productos() {
               title="Descargar el PDF para mandarlo por WhatsApp"
             />
             {puedeEditar && (
+              <Boton variante="secundario" tamano="lg" icono={<FileSpreadsheet className="size-5" />} onClick={() => setImportando(true)}>
+                Importar Excel
+              </Boton>
+            )}
+            {puedeEditar && (
               <Boton tamano="lg" icono={<Plus className="size-5" />} onClick={() => navegar('/productos/nuevo')}>
                 Nuevo Producto
               </Boton>
@@ -257,6 +264,7 @@ export default function Productos() {
       )}
 
       {etiquetas && <ModalEtiquetas productoIds={[...seleccion]} onCerrar={() => setEtiquetas(false)} />}
+      {importando && <ModalImportar onCerrar={() => setImportando(false)} />}
 
       <Modal
         abierto={pendiente !== null}

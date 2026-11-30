@@ -8,6 +8,7 @@ import type {
   CategoriaResponse,
   EscalaPrecio,
   HistorialPrecioResponse,
+  ImportacionResponse,
   OfertaRequest,
   PaginaResponse,
   Paginacion,
@@ -78,6 +79,17 @@ export const productosApi = {
     const formulario = new FormData()
     formulario.append('archivo', archivo)
     return http.post<ProductoResponse>(`/productos/${id}/imagen`, formulario).then((r) => r.data)
+  },
+  /** Plantilla de Excel para cargar productos (solo ADMIN). */
+  plantillaImportacion: () =>
+    http.get<Blob>('/productos/importacion/plantilla', { responseType: 'blob' }).then((r) => r.data),
+  /** Sin confirmar solo valida y devuelve la vista previa; al confirmar guarda todo o nada. */
+  importar: (archivo: File, confirmar: boolean) => {
+    const formulario = new FormData()
+    formulario.append('archivo', archivo)
+    return http
+      .post<ImportacionResponse>('/productos/importacion', formulario, { params: { confirmar }, timeout: 120_000 })
+      .then((r) => r.data)
   },
   eliminarImagen: (id: number) => http.delete<ProductoResponse>(`/productos/${id}/imagen`).then((r) => r.data),
   /** Completos: el producto con otras piezas a precio propio (solo ADMIN) */

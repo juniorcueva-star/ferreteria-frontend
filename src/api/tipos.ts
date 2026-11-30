@@ -1010,3 +1010,22 @@ export interface RespuestaAsistente {
   consultas: string[]
   preguntasRestantes: number
 }
+
+/** Resultado de leer (y, si se confirmo, guardar) el Excel de productos. */
+export interface ImportacionResponse {
+  guardado: boolean
+  filas: number
+  productosNuevos: number
+  presentaciones: number
+  categoriasNuevas: string[]
+  omitidos: { fila: number; codigo: string; nombre: string | null }[]
+  errores: { fila: number; codigo: string | null; mensaje: string }[]
+  productos: {
+    codigo: string
+    nombre: string
+    categoria: string
+    marca: string | null
+    unidadBase: UnidadBase
+    presentaciones: string[]
+  }[]
+}
