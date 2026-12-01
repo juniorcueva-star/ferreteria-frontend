@@ -12,12 +12,38 @@ export const contrasena = z
   .min(8, 'Debe tener al menos 8 caracteres')
   .refine((v) => new TextEncoder().encode(v).length <= 72, 'Es demasiado larga (máximo 72 bytes)')
 
+/**
+ * Igual que TextoSeguro del backend: ningun texto acepta etiquetas HTML ni scripts ("<script>", "<img ...>") ni
+ * caracteres invisibles. Los simbolos de ferreteria si: 3/8", N°, Ø, 25%, (caja), A&B, "menor < 5".
+ */
+const ETIQUETA = /<\s*[\p{L}/!?]/u
+const SCRIPT_EN_ENLACE = /javascript\s*:/i
+// eslint-disable-next-line no-control-regex -- justamente se buscan caracteres de control
+const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/
+export const MENSAJE_CODIGO = 'No se permite código ni etiquetas como <...>'
+export const MENSAJE_INVISIBLES = 'Tiene caracteres invisibles no permitidos'
+
+/** Motivo por el que el texto no se acepta, o null si esta bien. */
+export function problemaTexto(texto: string): string | null {
+  if (CONTROL.test(texto)) return MENSAJE_INVISIBLES
+  if (ETIQUETA.test(texto) || SCRIPT_EN_ENLACE.test(texto)) return MENSAJE_CODIGO
+  return null
+}
+
+/** Texto libre seguro (sin codigo): base de todos los campos de texto de los formularios. */
+export function textoSeguro() {
+  return z.string().superRefine((v, ctx) => {
+    const problema = problemaTexto(v)
+    if (problema) ctx.addIssue({ code: 'custom', message: problema })
+  })
+}
+
 export function textoOpcional(maximo: number) {
-  return z.string().trim().max(maximo, `Máximo ${maximo} caracteres`)
+  return textoSeguro().trim().max(maximo, `Máximo ${maximo} caracteres`)
 }
 
 export function textoObligatorio(maximo: number, mensaje = 'Este campo es obligatorio') {
-  return z.string().trim().min(1, mensaje).max(maximo, `Máximo ${maximo} caracteres`)
+  return textoSeguro().trim().min(1, mensaje).max(maximo, `Máximo ${maximo} caracteres`)
 }
 
 /** Monto en soles: 0 o mas, hasta 2 decimales. */
@@ -44,7 +70,7 @@ export function cantidad(decimales = 3) {
 
 /** Motivo de anulacion o ajuste (queda en el historial). */
 export function motivo(maximo = 250) {
-  return z.string().trim().min(5, 'Escriba un motivo de al menos 5 caracteres').max(maximo, `Máximo ${maximo} caracteres`)
+  return textoSeguro().trim().min(5, 'Escriba un motivo de al menos 5 caracteres').max(maximo, `Máximo ${maximo} caracteres`)
 }
 
 /** RUC peruano: 11 digitos que empiezan con 10, 15, 16, 17 o 20 (igual que el backend). */
@@ -86,8 +112,7 @@ export function nombrePersona(maximo: number, obligatorio = true) {
 /** Nombres de empresas, productos, tiendas o categorias: pueden llevar números, pero no solo números. */
 export const TIENE_LETRA = /\p{L}/u
 export function conLetras(maximo: number, obligatorio = true, mensajeVacio = 'Este campo es obligatorio') {
-  return z
-    .string()
+  return textoSeguro()
     .trim()
     .max(maximo, `Máximo ${maximo} caracteres`)
     .refine((v) => !obligatorio || v !== '', mensajeVacio)

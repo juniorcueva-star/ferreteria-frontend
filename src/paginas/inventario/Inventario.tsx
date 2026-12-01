@@ -30,7 +30,7 @@ import { alcanzaPara } from '@/logica/desglose'
 import { cantidad, nombreUnidad, sufijoUnidad } from '@/logica/formato'
 import { aLineasRequest, lineaVacia, validarLineas, type LineaEditable } from '@/logica/lineas'
 import { permiteDecimales } from '@/logica/presentaciones'
-import { cantidad as reglaCantidad, motivo, nulo } from '@/logica/validaciones'
+import { cantidad as reglaCantidad, motivo, nulo, textoOpcional } from '@/logica/validaciones'
 
 /** Stock por ubicacion, stock minimo, ajustes con motivo e inventario inicial. */
 export default function Inventario() {
@@ -446,7 +446,7 @@ function ModalStockMinimo({ stock, onCerrar }: { stock: StockResponse; onCerrar:
 function ModalUbicacionFisica({ stock, onCerrar }: { stock: StockResponse; onCerrar: () => void }) {
   const queryClient = useQueryClient()
   const { avisar } = useAvisos()
-  const esquema = z.object({ ubicacionFisica: z.string().trim().max(40, 'Máximo 40 caracteres') })
+  const esquema = z.object({ ubicacionFisica: textoOpcional(40) })
   const {
     register,
     handleSubmit,
