@@ -13,6 +13,7 @@ import { Cargando, MensajeError } from '@/componentes/ui/Estados'
 import { Tarjeta, TituloTarjeta } from '@/componentes/ui/Tarjeta'
 import { useUbicacion } from '@/contexto/ubicacion'
 import {
+  detalleCorto,
   DIAS_SEMANA,
   INFO_TIPO,
   inicioDeMes,
@@ -186,8 +187,9 @@ export default function Calendario() {
                     </span>
                     <span className="hidden flex-col gap-1 sm:flex" aria-hidden>
                       {tareas.slice(0, VISIBLES_POR_DIA).map((t) => (
-                        <span key={`${t.tipo}-${t.id}`} className={cn('line-clamp-2 rounded-md px-1.5 py-0.5 text-[11px] leading-tight font-semibold break-words', INFO_TIPO[t.tipo].clases)}>
-                          {textoCorto(t)}
+                        <span key={`${t.tipo}-${t.id}`} className={cn('rounded-md px-1.5 py-0.5 text-[11px] leading-tight font-semibold', INFO_TIPO[t.tipo].clases)} title={textoCorto(t)}>
+                          <span className="block">{INFO_TIPO[t.tipo].etiqueta}</span>
+                          <span className="block truncate font-normal">{detalleCorto(t)}</span>
                         </span>
                       ))}
                       {tareas.length > VISIBLES_POR_DIA && (

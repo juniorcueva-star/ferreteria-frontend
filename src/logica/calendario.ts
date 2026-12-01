@@ -93,6 +93,11 @@ export function textoCorto(e: EventoAgenda): string {
   return e.tipo === 'COBRANZA' ? `${etiqueta} ${soles(e.monto)}` : `${etiqueta} ${e.codigo}`
 }
 
+/** Segunda linea del cuadro del dia: el monto a cobrar o, si no, a quien se entrega o se llama. */
+export function detalleCorto(e: EventoAgenda): string {
+  return e.tipo === 'COBRANZA' ? soles(e.monto) : (e.clienteNombre ?? e.codigo)
+}
+
 /** Frase completa para la lista del dia, en palabras simples. */
 export function textoLargo(e: EventoAgenda): string {
   const cliente = e.clienteNombre ?? 'cliente sin registrar'

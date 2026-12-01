@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { EventoAgenda } from '@/api/tipos'
 import { soles } from './formato'
 import {
+  detalleCorto,
   inicioDeMes,
   nombreDia,
   nombreMes,
@@ -77,6 +78,9 @@ describe('calendario', () => {
       'Entregar 2 Paquete de Cemento a Carlos Rojas (EN-000003)',
     )
     expect(textoCorto(evento({ tipo: 'COTIZACION', codigo: 'COT-000007' }))).toBe('Llamar COT-000007')
+    expect(detalleCorto(evento({}))).toBe(soles(90))
+    expect(detalleCorto(evento({ tipo: 'ENTREGA', codigo: 'EN-000003' }))).toBe('Carlos Rojas')
+    expect(detalleCorto(evento({ tipo: 'COTIZACION', codigo: 'COT-000007', clienteNombre: null }))).toBe('COT-000007')
     expect(textoLargo(evento({ tipo: 'COTIZACION', codigo: 'COT-000007', clienteNombre: null, monto: 30 }))).toBe(
       `Vence la cotización COT-000007 de cliente sin registrar por ${soles(30)}: llamar para cerrar la venta`,
     )
