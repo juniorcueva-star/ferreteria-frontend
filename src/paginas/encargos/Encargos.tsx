@@ -14,7 +14,7 @@ import { useAvisos } from '@/componentes/ui/notificaciones'
 import { Paginacion } from '@/componentes/ui/Paginacion'
 import { FilaCompleta, Tabla, Tbody, Td, Th, Thead, Tr } from '@/componentes/ui/Tabla'
 import { Tarjeta } from '@/componentes/ui/Tarjeta'
-import { cantidad, fechaHora, soles } from '@/logica/formato'
+import { cantidad, fecha, fechaHora, soles } from '@/logica/formato'
 import { ModalEntregaEncargo } from './ModalEntregaEncargo'
 
 const TONO: Record<EstadoEncargo, 'alerta' | 'exito' | 'neutro'> = { PENDIENTE: 'alerta', ENTREGADO: 'exito', ANULADO: 'neutro' }
@@ -104,6 +104,9 @@ export default function Encargos() {
                   <p className="text-xs text-tinta-tenue">
                     {fechaHora(e.createdAt)} · {e.ubicacionNombre}
                   </p>
+                  {e.fechaEntrega && e.estado === 'PENDIENTE' && (
+                    <p className="text-xs font-semibold text-info">Entregar el {fecha(e.fechaEntrega)}</p>
+                  )}
                 </Td>
                 <Td className="min-w-48">
                   <p className="font-semibold">{e.productoNombre}</p>

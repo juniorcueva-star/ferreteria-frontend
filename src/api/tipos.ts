@@ -793,6 +793,8 @@ export interface EncargoRequest {
   /** Lo que cuesta conseguirlo; null = costo de la ultima compra */
   costoReferencia: number | null
   observacion: string | null
+  /** Dia prometido al cliente (AAAA-MM-DD); null = sin fecha */
+  fechaEntrega: string | null
 }
 
 export interface EntregaEncargoRequest {
@@ -828,6 +830,44 @@ export interface EncargoResponse {
   usuario: string
   createdAt: string
   updatedAt: string
+  /** Dia prometido al cliente (AAAA-MM-DD); null = sin fecha */
+  fechaEntrega: string | null
+}
+
+// ---------- Calendario de cobranzas y entregas ----------
+
+/** COBRANZA: fiado que vence · ENTREGA: encargo prometido · COTIZACION: cotizacion por vencer */
+export type TipoEventoAgenda = 'COBRANZA' | 'ENTREGA' | 'COTIZACION'
+
+export interface EventoAgenda {
+  tipo: TipoEventoAgenda
+  /** AAAA-MM-DD */
+  fecha: string
+  /** Id de la venta, el encargo o la cotizacion */
+  id: number
+  /** Numero de la venta, EN-000001 o COT-000001 */
+  codigo: string
+  /** Que se entrega (solo encargos) */
+  descripcion: string | null
+  clienteId: number | null
+  clienteNombre: string | null
+  clienteTelefono: string | null
+  /** Cobranza: saldo por cobrar; entrega y cotizacion: total */
+  monto: number
+  ubicacionId: number
+  ubicacionNombre: string
+  atrasado: boolean
+}
+
+export interface AgendaResponse {
+  desde: string
+  hasta: string
+  hoy: string
+  eventos: EventoAgenda[]
+  /** Cobranzas vencidas y entregas atrasadas de antes de hoy */
+  atrasados: EventoAgenda[]
+  cobranzasSinFecha: number
+  entregasSinFecha: number
 }
 
 // ---------- Cotizaciones ----------

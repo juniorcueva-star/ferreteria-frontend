@@ -23,6 +23,8 @@ export const encargosApi = {
   crear: (datos: EncargoRequest) => http.post<EncargoResponse>('/encargos', datos).then((r) => r.data),
   entregar: (id: number, datos: EntregaEncargoRequest) =>
     http.post<EncargoResponse>(`/encargos/${id}/entregar`, datos).then((r) => r.data),
+  cambiarFechaEntrega: (id: number, fechaEntrega: string | null) =>
+    http.put<EncargoResponse>(`/encargos/${id}/fecha-entrega`, { fechaEntrega }).then((r) => r.data),
   anular: (id: number, datos: AnulacionRequest) =>
     http.post<EncargoResponse>(`/encargos/${id}/anular`, datos).then((r) => r.data),
 }

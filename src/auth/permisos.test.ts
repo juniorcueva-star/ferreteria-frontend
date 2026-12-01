@@ -34,6 +34,7 @@ describe('permisos por rol (igual que SecurityConfig del backend)', () => {
       'Ventas',
       'Cotizaciones',
       'Encargos',
+      'Calendario',
       'Clientes',
       'Reportes',
     ])

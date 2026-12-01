@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  CalendarDays,
   ChartNoAxesColumn,
   ClipboardList,
   FileText,
@@ -42,6 +43,7 @@ export const MENU: ItemMenu[] = [
   { etiqueta: 'Ventas', ruta: '/ventas', icono: ShoppingBag, permiso: 'ventas.ver' },
   { etiqueta: 'Cotizaciones', ruta: '/cotizaciones', icono: FileText, permiso: 'cotizaciones.ver' },
   { etiqueta: 'Encargos', ruta: '/encargos', icono: PackageSearch, permiso: 'encargos.ver' },
+  { etiqueta: 'Calendario', ruta: '/calendario', icono: CalendarDays, permiso: 'calendario.ver' },
   { etiqueta: 'Compras', ruta: '/compras', icono: SquarePlus, permiso: 'compras.ver' },
   { etiqueta: 'Proveedores', ruta: '/proveedores', icono: Users, permiso: 'proveedores.ver' },
   { etiqueta: 'Clientes', ruta: '/clientes', icono: User, permiso: 'clientes.ver' },

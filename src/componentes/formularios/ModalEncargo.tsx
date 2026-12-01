@@ -12,19 +12,23 @@ import { Modal } from '@/componentes/ui/Modal'
 import { useAvisos } from '@/componentes/ui/notificaciones'
 import { esDecimalValido, textoANumero } from '@/logica/decimales'
 import { precioConRecargo, recargoPorcentaje, totalEncargoCentimos } from '@/logica/encargos'
-import { soles, solesDeCentimos } from '@/logica/formato'
+import { hoyLima, soles, solesDeCentimos } from '@/logica/formato'
 import { presentacionesActivas, textoDecimales } from '@/logica/presentaciones'
 import { monto, nulo, textoOpcional } from '@/logica/validaciones'
 import { SelectorCliente } from './SelectorCliente'
 
-const esquema = z.object({
-  presentacionId: z.string().min(1, 'Elija la presentación'),
-  cantidad: z.string().trim().refine((v) => esDecimalValido(v, 3) && textoANumero(v) > 0, 'Cantidad mayor que 0'),
-  precioUnitario: monto,
-  observacion: textoOpcional(250),
-})
+function crearEsquema(hoy: string) {
+  return z.object({
+    presentacionId: z.string().min(1, 'Elija la presentación'),
+    cantidad: z.string().trim().refine((v) => esDecimalValido(v, 3) && textoANumero(v) > 0, 'Cantidad mayor que 0'),
+    precioUnitario: monto,
+    // Dia prometido al cliente (opcional): aparece en el calendario
+    fechaEntrega: z.string().refine((v) => v === '' || v >= hoy, 'La fecha de entrega no puede ser anterior a hoy'),
+    observacion: textoOpcional(250),
+  })
+}
 
-type DatosEncargo = z.infer<typeof esquema>
+type DatosEncargo = z.infer<ReturnType<typeof crearEsquema>>
 
 /**
  * Encargo de un producto que no hay en stock: se consigue en otra tienda o con un proveedor y se vende con un precio
@@ -47,6 +51,7 @@ export function ModalEncargo({
   const [cliente, setCliente] = useState<ClienteResponse | null>(null)
   const presentaciones = presentacionesActivas(producto)
   const inicial = presentaciones.find((p) => p.id === presentacionId) ?? presentaciones[0]
+  const hoy = hoyLima()
   const {
     register,
     control,
@@ -55,11 +60,12 @@ export function ModalEncargo({
     setError,
     formState: { errors },
   } = useForm<DatosEncargo>({
-    resolver: zodResolver(esquema),
+    resolver: zodResolver(crearEsquema(hoy)),
     defaultValues: {
       presentacionId: String(inicial?.id ?? ''),
       cantidad: '1',
       precioUnitario: inicial ? precioConRecargo(inicial.precioVenta).toFixed(2) : '',
+      fechaEntrega: '',
       observacion: '',
     },
   })
@@ -80,6 +86,7 @@ export function ModalEncargo({
         precioUnitario: textoANumero(datos.precioUnitario),
         costoReferencia: null,
         observacion: nulo(datos.observacion),
+        fechaEntrega: datos.fechaEntrega === '' ? null : datos.fechaEntrega,
       }),
     onSuccess: (e) => {
       avisar(`Encargo ${e.codigo} registrado`)
@@ -158,6 +165,14 @@ export function ModalEncargo({
           <p className="mb-1 text-sm font-semibold text-tinta">Cliente (opcional)</p>
           <SelectorCliente valor={cliente} onElegir={setCliente} />
         </div>
+        <CampoTexto
+          etiqueta="Fecha de entrega"
+          type="date"
+          min={hoy}
+          ayuda="El día que se le prometió al cliente. Sale en el calendario."
+          error={errors.fechaEntrega?.message}
+          {...register('fechaEntrega')}
+        />
         <CampoArea className="sm:col-span-2" etiqueta="Observación" placeholder="Ej: lo trae el proveedor el viernes" error={errors.observacion?.message} {...register('observacion')} />
       </form>
     </Modal>
