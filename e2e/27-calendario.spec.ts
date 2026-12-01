@@ -52,14 +52,7 @@ test('El vendedor ve en el calendario lo que debe cobrar y entregar, y cambia la
   await page.getByRole('navigation', { name: 'Menú principal' }).getByRole('link', { name: 'Calendario' }).click()
   await expect(page.getByRole('heading', { name: 'Calendario', level: 1 })).toBeVisible()
 
-  // El dia del vencimiento muestra la cobranza con su boton de WhatsApp
-  await page.getByTestId(`dia-${vence}`).click()
-  const cobranza = page.getByTestId(`tarea-COBRANZA-${venta.id}`)
-  await expect(cobranza).toContainText('Rosa Calendario')
-  await expect(cobranza.getByRole('button', { name: 'Recordar por WhatsApp' })).toBeVisible()
-  await expect(cobranza.getByRole('link', { name: 'Ver venta y cobrar' })).toHaveAttribute('href', `/ventas/${venta.id}`)
-
-  // Mañana: la entrega; se pasa a dentro de 2 dias
+  // Mañana: la entrega; se pasa a dentro de 2 dias (si mañana es de otro mes, el calendario cambia de mes)
   await page.getByTestId(`dia-${sumarDias(hoy, 1)}`).click()
   const entrega = page.getByTestId(`tarea-ENTREGA-${encargo.id}`)
   await expect(entrega).toContainText(`5 Bolsa de Cemento calendario ${sufijo}`)
@@ -72,8 +65,16 @@ test('El vendedor ve en el calendario lo que debe cobrar y entregar, y cambia la
   await page.getByTestId(`dia-${sumarDias(hoy, 2)}`).click()
   await expect(page.getByTestId(`tarea-ENTREGA-${encargo.id}`)).toBeVisible()
 
-  // Deja todo limpio: anula el encargo y cierra la caja
+  // El dia del vencimiento muestra la cobranza con su boton de WhatsApp (los dias se recorren hacia adelante)
+  await page.getByTestId(`dia-${vence}`).click()
+  const cobranza = page.getByTestId(`tarea-COBRANZA-${venta.id}`)
+  await expect(cobranza).toContainText('Rosa Calendario')
+  await expect(cobranza.getByRole('button', { name: 'Recordar por WhatsApp' })).toBeVisible()
+  await expect(cobranza.getByRole('link', { name: 'Ver venta y cobrar' })).toHaveAttribute('href', `/ventas/${venta.id}`)
+
+  // Deja todo limpio: anula el encargo, paga el fiado (para no llenar la lista de deudas) y cierra la caja
   await request.post(`${URL_API}/encargos/${encargo.id}/anular`, { data: { motivo: 'Prueba e2e del calendario' }, headers: auth })
+  await postApi(request, vendedor, `/fiado/ventas/${venta.id}/abonos`, { pagos: [{ metodoPago: 'EFECTIVO', monto: 60 }] })
   const actual = (await (await request.get(`${URL_API}/cajas/actual`, { headers: auth })).json()) as {
     id: number
     resumen: { efectivoEsperado: number }

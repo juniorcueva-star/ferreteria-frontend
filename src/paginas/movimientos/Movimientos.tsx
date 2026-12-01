@@ -163,7 +163,7 @@ function Kardex() {
                 <Td alinear="derecha" className="font-mono text-tinta">
                   {cantidad(m.saldoResultante)}
                 </Td>
-                <Td className="font-mono text-xs text-tinta-suave">{m.documento ?? '—'}</Td>
+                <Td className="font-mono text-xs whitespace-nowrap text-tinta-suave">{m.documento ?? '—'}</Td>
                 <Td className="text-tinta-suave">{m.usuario}</Td>
               </Tr>
             ))}
@@ -247,7 +247,7 @@ function Traslados() {
             )}
             {traslados.data?.contenido.map((t) => (
               <Tr key={t.id} onClick={() => setDetalleId(t.id)} data-testid={`traslado-${t.codigo}`}>
-                <Td className="font-mono font-semibold text-tinta">{t.codigo}</Td>
+                <Td className="font-mono font-semibold whitespace-nowrap text-tinta">{t.codigo}</Td>
                 <Td className="text-tinta-suave">{t.origenNombre}</Td>
                 <Td className="text-tinta-suave">{t.destinoNombre}</Td>
                 <Td className="text-xs text-tinta-suave">

@@ -145,7 +145,7 @@ export default function Calendario() {
                 <span key={d}>{d}</span>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-1" role="grid" aria-label={`Calendario de ${nombreMes(mes)}`}>
+            <div className="grid grid-cols-7 gap-1" role="group" aria-label={`Días de ${nombreMes(mes)}`}>
               {semanas.flat().map((d) => {
                 const tareas = dias.get(d) ?? []
                 const esHoy = d === hoy
@@ -155,8 +155,8 @@ export default function Calendario() {
                   <button
                     key={d}
                     type="button"
-                    role="gridcell"
-                    aria-selected={elegido}
+                    aria-pressed={elegido}
+                    aria-current={esHoy ? 'date' : undefined}
                     aria-label={`${nombreDia(d)}${esHoy ? ' (hoy)' : ''}: ${tareas.length === 0 ? 'sin tareas' : tareas.length === 1 ? '1 tarea' : `${tareas.length} tareas`}`}
                     onClick={() => {
                       // Un dia del mes anterior o siguiente lleva a ese mes

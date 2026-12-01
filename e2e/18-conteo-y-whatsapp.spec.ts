@@ -72,6 +72,8 @@ test('El almacenero cuenta y ajusta; el vendedor envía la nota y recuerda la de
   await recordatorio.getByRole('button', { name: 'Abrir WhatsApp' }).click()
   await expect(recordatorio).toContainText('saldo pendiente')
 
+  // Deja la deuda pagada para no llenar la lista de deudas de las otras pruebas
+  await postApi(request, vendedor, `/fiado/ventas/${venta.id}/abonos`, { pagos: [{ metodoPago: 'EFECTIVO', monto: 6 }] })
   const actual = (await (await request.get(`${URL_API}/cajas/actual`, { headers: auth })).json()) as {
     id: number
     resumen: { efectivoEsperado: number }

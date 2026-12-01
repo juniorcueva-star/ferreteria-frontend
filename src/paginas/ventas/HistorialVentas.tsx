@@ -115,7 +115,7 @@ export default function HistorialVentas() {
             )}
             {ventas.data?.contenido.map((v) => (
               <Tr key={v.id} onClick={() => navegar(`/ventas/${v.id}`)} data-testid={`venta-${v.numeroDocumento}`}>
-                <Td className="font-mono font-semibold text-tinta">{v.numeroDocumento}</Td>
+                <Td className="font-mono font-semibold whitespace-nowrap text-tinta">{v.numeroDocumento}</Td>
                 <Td className="text-xs whitespace-nowrap text-tinta-suave">{fechaHora(v.fecha)}</Td>
                 <Td className="text-tinta-suave">{v.ubicacionNombre}</Td>
                 <Td className="text-tinta">{v.clienteNombre ?? <span className="text-tinta-tenue">Público general</span>}</Td>
