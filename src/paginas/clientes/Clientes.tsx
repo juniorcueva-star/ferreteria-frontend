@@ -228,7 +228,7 @@ function Deudas() {
               return (
                 <Tr key={v.id} data-testid={`deuda-${v.numeroDocumento}`}>
                   <Td>
-                    <Link to={`/ventas/${v.id}`} className="font-mono font-semibold text-tinta hover:text-marca-texto">
+                    <Link to={`/ventas/${v.id}`} className="font-mono font-semibold whitespace-nowrap text-tinta hover:text-marca-texto">
                       {v.numeroDocumento}
                     </Link>
                   </Td>

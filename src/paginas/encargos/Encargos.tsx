@@ -99,8 +99,8 @@ export default function Encargos() {
             )}
             {encargos.data?.contenido.map((e) => (
               <Tr key={e.id} data-testid={`encargo-${e.codigo}`}>
-                <Td>
-                  <p className="font-mono font-semibold">{e.codigo}</p>
+                <Td className="min-w-40">
+                  <p className="font-mono font-semibold whitespace-nowrap">{e.codigo}</p>
                   <p className="text-xs text-tinta-tenue">
                     {fechaHora(e.createdAt)} · {e.ubicacionNombre}
                   </p>
