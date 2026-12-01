@@ -13,9 +13,13 @@ test('VENDEDOR busca "per hex zin" en Disponibilidad y ve las tres ubicaciones c
   await expect(fila).toBeVisible()
   await expect(page.getByRole('columnheader', { name: 'Tienda Norte' })).toBeVisible()
   await expect(page.getByRole('columnheader', { name: 'Almacen Central' })).toBeVisible()
-  const total = await fila.getByRole('cell').nth(4).innerText()
+  // La celda del total trae debajo la lectura en empaques ("= 6 cajas x 50 y 35 sueltas"): el numero es la primera linea
+  const celdaTotal = fila.getByRole('cell').nth(4)
+  const total = (await celdaTotal.innerText()).split('\n')[0]
   const ubicaciones = await Promise.all([1, 2, 3].map((i) => fila.getByRole('cell').nth(i).innerText()))
   expect(Number(total)).toBe(ubicaciones.reduce((suma, v) => suma + Number(v), 0))
+  await expect(celdaTotal.getByTestId('desglose-stock')).toHaveText(/^= \d+ cajas? x 50( y \d+ sueltas?)?$/)
+  await expect(celdaTotal).toHaveAttribute('title', /^Alcanza para \d+ cajas? x 50$/)
 })
 
 test('Disponibilidad resalta en rojo lo que llego al stock minimo', async ({ page }) => {

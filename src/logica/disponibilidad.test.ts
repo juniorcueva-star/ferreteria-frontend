@@ -9,6 +9,7 @@ const resumen: ResumenStockResponse = {
   unidadBase: 'UNIDAD',
   categoriaNombre: 'Pernos',
   total: 325,
+  empaques: [],
   ubicaciones: [
     { ubicacionId: 2, ubicacionNombre: 'Tienda Centro', tipo: 'TIENDA', cantidad: 25, stockMinimo: 0, bajo: false },
     { ubicacionId: 3, ubicacionNombre: 'Tienda Norte', tipo: 'TIENDA', cantidad: 0, stockMinimo: 0, bajo: false },

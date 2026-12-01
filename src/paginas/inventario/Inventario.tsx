@@ -10,6 +10,7 @@ import type { StockResponse, TipoAjuste } from '@/api/tipos'
 import { useUsuario } from '@/auth/contexto'
 import { puedeOperarEn, tienePermiso } from '@/auth/permisos'
 import { EditorLineas } from '@/componentes/formularios/EditorLineas'
+import { Desglose } from '@/componentes/inventario/Desglose'
 import { Boton } from '@/componentes/ui/Boton'
 import { Buscador } from '@/componentes/ui/Buscador'
 import { CampoArea, CampoSelector, CampoTexto, Casilla } from '@/componentes/ui/Campo'
@@ -25,6 +26,7 @@ import { Tarjeta } from '@/componentes/ui/Tarjeta'
 import { useUbicacion } from '@/contexto/ubicacion'
 import { useRetraso } from '@/hooks/useRetraso'
 import { textoANumero } from '@/logica/decimales'
+import { alcanzaPara } from '@/logica/desglose'
 import { cantidad, nombreUnidad, sufijoUnidad } from '@/logica/formato'
 import { aLineasRequest, lineaVacia, validarLineas, type LineaEditable } from '@/logica/lineas'
 import { permiteDecimales } from '@/logica/presentaciones'
@@ -154,8 +156,9 @@ export default function Inventario() {
                 </Td>
                 <Td className="text-tinta-suave">{s.ubicacionNombre}</Td>
                 <Td className="text-tinta-suave">{nombreUnidad(s.unidadBase)}</Td>
-                <Td alinear="derecha" className={cn('font-mono font-semibold', s.bajo ? 'text-peligro' : 'text-tinta')}>
+                <Td alinear="derecha" className={cn('font-mono font-semibold', s.bajo ? 'text-peligro' : 'text-tinta')} title={alcanzaPara(s.cantidad, s.empaques) ?? undefined}>
                   {cantidad(s.cantidad)}
+                  <Desglose cantidad={s.cantidad} unidad={s.unidadBase} empaques={s.empaques} />
                 </Td>
                 <Td alinear="derecha" className="font-mono text-tinta-suave">
                   {s.stockMinimo > 0 ? cantidad(s.stockMinimo) : '—'}

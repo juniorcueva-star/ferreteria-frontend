@@ -347,6 +347,12 @@ export interface StockUbicacion {
   bajo: boolean
 }
 
+/** Presentacion de mas de 1 unidad base (Ej: Ciento = 100), para leer el stock en empaques. */
+export interface EmpaqueResponse {
+  nombre: string
+  factor: number
+}
+
 /** Disponibilidad de un producto en todas las tiendas y el almacen, con su total. */
 export interface ResumenStockResponse {
   productoId: number
@@ -356,6 +362,8 @@ export interface ResumenStockResponse {
   categoriaNombre: string
   ubicaciones: StockUbicacion[]
   total: number
+  /** Empaques de mayor a menor factor */
+  empaques: EmpaqueResponse[]
 }
 
 export interface StockResponse {
@@ -374,6 +382,8 @@ export interface StockResponse {
   pasillo: PasilloAlmacen | null
   estante: number | null
   nivel: number | null
+  /** Empaques de mayor a menor factor */
+  empaques: EmpaqueResponse[]
 }
 
 /** Pasillos del mapa del almacen, en el orden de la entrada (ver src/logica/mapaAlmacen.ts). */

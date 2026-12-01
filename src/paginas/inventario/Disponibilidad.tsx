@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { inventarioApi } from '@/api/inventario'
+import { Desglose } from '@/componentes/inventario/Desglose'
 import { Buscador } from '@/componentes/ui/Buscador'
 import { Selector } from '@/componentes/ui/Campo'
 import { cn } from '@/componentes/ui/cn'
@@ -11,6 +12,7 @@ import { FilaCompleta, Tabla, Tbody, Td, Th, Thead, Tr } from '@/componentes/ui/
 import { Tarjeta } from '@/componentes/ui/Tarjeta'
 import { useCategorias } from '@/hooks/useCatalogos'
 import { useRetraso } from '@/hooks/useRetraso'
+import { alcanzaPara, desglosarStock } from '@/logica/desglose'
 import { estadoStock } from '@/logica/disponibilidad'
 import { cantidad, nombreUnidad } from '@/logica/formato'
 
@@ -118,15 +120,22 @@ export default function Disponibilidad() {
                       key={u.ubicacionId}
                       alinear="derecha"
                       className={cn('font-mono font-semibold', estado === 'normal' ? 'text-tinta' : 'bg-peligro/5 text-peligro')}
-                      title={estado === 'bajo' ? `Stock mínimo: ${cantidad(u.stockMinimo)}` : estado === 'cero' ? 'Sin stock' : undefined}
+                      title={
+                        estado === 'bajo'
+                          ? `Stock mínimo: ${cantidad(u.stockMinimo)}`
+                          : estado === 'cero'
+                            ? 'Sin stock'
+                            : (desglosarStock(u.cantidad, r.unidadBase, r.empaques) ?? undefined)
+                      }
                       data-estado={estado}
                     >
                       {cantidad(u.cantidad)}
                     </Td>
                   )
                 })}
-                <Td alinear="derecha" className="font-mono font-bold text-tinta">
+                <Td alinear="derecha" className="font-mono font-bold text-tinta" title={alcanzaPara(r.total, r.empaques) ?? undefined}>
                   {cantidad(r.total)}
+                  <Desglose cantidad={r.total} unidad={r.unidadBase} empaques={r.empaques} />
                 </Td>
                 <Td className="text-tinta-suave">{nombreUnidad(r.unidadBase)}</Td>
               </Tr>
@@ -135,7 +144,7 @@ export default function Disponibilidad() {
         </Tabla>
         <Paginacion pagina={resumen.data} onCambiar={setPagina} />
       </Tarjeta>
-      <p className="mt-3 text-xs text-tinta-tenue">En rojo: sin stock o en el stock mínimo. Cantidades en unidad base.</p>
+      <p className="mt-3 text-xs text-tinta-tenue">En rojo: sin stock o en el stock mínimo. Cantidades en unidad base; debajo del total se lee en empaques (cientos, docenas, cajas…).</p>
     </div>
   )
 }
