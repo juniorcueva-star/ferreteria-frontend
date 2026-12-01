@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { CheckCircle2, CornerUpLeft, CornerUpRight, DoorOpen, Eye, Footprints, MapPin, Save } from 'lucide-react'
+import { Box, CheckCircle2, CornerUpLeft, CornerUpRight, DoorOpen, Eye, Footprints, Map as IconoPlano, MapPin, Save } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useSearchParams } from 'react-router'
@@ -19,8 +19,10 @@ import { useAvisos } from '@/componentes/ui/notificaciones'
 import { Tarjeta, TituloTarjeta } from '@/componentes/ui/Tarjeta'
 import { useUbicacion } from '@/contexto/ubicacion'
 import { cantidadConUnidad } from '@/logica/formato'
+import { guardarVista, leerVista, type VistaMapa } from '@/logica/isometrico'
 import { coincide, ESTANTES, INFO_PASILLO, instrucciones, nombreNivel, PASILLOS, textoLugar, type PasoRuta } from '@/logica/mapaAlmacen'
 import { PlanoAlmacen, type Lugar } from './PlanoAlmacen'
+import { PlanoAlmacen3D } from './PlanoAlmacen3D'
 
 const ICONOS: Record<PasoRuta['icono'], typeof DoorOpen> = {
   puerta: DoorOpen,
@@ -48,6 +50,8 @@ export default function MapaAlmacen() {
   const mapa = useQuery({ queryKey: ['inventario', 'mapa', ubicacionId ?? 'mia'], queryFn: () => inventarioApi.mapa(ubicacionId) })
   const productos = useMemo(() => mapa.data?.productos ?? [], [mapa.data])
   const destino = productos.find((p) => p.productoId === destinoId) ?? null
+  const lugarDestino = destino ? { pasillo: destino.pasillo, estante: destino.estante, nivel: destino.nivel } : null
+  const [vista, setVista] = useState<VistaMapa>(leerVista)
   const resultados = texto.trim() ? productos.filter((p) => coincide(texto, p.nombre, p.codigo)).slice(0, 8) : []
   const enEstante = marcado ? productos.filter((p) => p.pasillo === marcado.pasillo && p.estante === marcado.estante) : []
   // El almacenero ubica en su almacen; el ADMIN en cualquiera
@@ -112,12 +116,48 @@ export default function MapaAlmacen() {
               </div>
             </Tarjeta>
             <Tarjeta className="p-3 sm:p-5">
-              <PlanoAlmacen
-                productos={productos}
-                destino={destino ? { pasillo: destino.pasillo, estante: destino.estante, nivel: destino.nivel } : null}
-                marcado={marcado}
-                alElegirEstante={(pasillo, estante) => setMarcado({ pasillo, estante })}
-              />
+              <div className="mb-3 flex justify-end">
+                <div className="inline-flex rounded-xl border border-borde bg-crema p-1" role="group" aria-label="Cómo ver el mapa">
+                  {(
+                    [
+                      ['3d', 'Ver en 3D', Box],
+                      ['plano', 'Ver plano', IconoPlano],
+                    ] as const
+                  ).map(([valor, etiqueta, Icono]) => (
+                    <button
+                      key={valor}
+                      type="button"
+                      aria-pressed={vista === valor}
+                      onClick={() => {
+                        setVista(valor)
+                        guardarVista(valor)
+                      }}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors',
+                        vista === valor ? 'bg-superficie text-tinta shadow-xs' : 'text-tinta-suave hover:text-tinta',
+                      )}
+                    >
+                      <Icono className="size-4" aria-hidden />
+                      {etiqueta}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {vista === '3d' ? (
+                <PlanoAlmacen3D
+                  productos={productos}
+                  destino={lugarDestino}
+                  marcado={marcado}
+                  alElegirEstante={(pasillo, estante) => setMarcado({ pasillo, estante })}
+                />
+              ) : (
+                <PlanoAlmacen
+                  productos={productos}
+                  destino={lugarDestino}
+                  marcado={marcado}
+                  alElegirEstante={(pasillo, estante) => setMarcado({ pasillo, estante })}
+                />
+              )}
               <Leyenda />
             </Tarjeta>
           </div>

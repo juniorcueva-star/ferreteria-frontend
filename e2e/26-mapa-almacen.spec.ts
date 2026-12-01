@@ -25,9 +25,20 @@ test('El mapa del almacén guía desde la puerta hasta el producto y el almacene
   await expect(pasos).toContainText('hasta el número 4')
   await expect(pasos).toContainText('Mira arriba')
   await expect(page.getByTestId('ruta-almacen')).toBeVisible()
+  // Se ve en 3D por defecto, con el muñequito caminando; el plano de siempre sigue a un toque y se recuerda
+  await expect(page.getByTestId('plano-almacen')).toHaveAttribute('data-vista', '3d')
+  await expect(page.getByTestId('caminante')).toBeAttached()
+  await page.getByRole('button', { name: 'Ver plano' }).click()
+  await expect(page.getByTestId('plano-almacen')).toHaveAttribute('data-vista', 'plano')
+  await expect(page.getByTestId('ruta-almacen')).toBeVisible()
+  await page.reload()
+  await expect(page.getByTestId('plano-almacen')).toHaveAttribute('data-vista', 'plano')
+  await page.getByRole('button', { name: 'Ver en 3D' }).click()
+  await expect(page.getByTestId('plano-almacen')).toHaveAttribute('data-vista', '3d')
 
   // Tocar un estante muestra lo que tiene por nivel
-  await page.getByTestId('estante-AZUL-2').click()
+  // En 3D el estante de adelante tapa parte del de atrás: se toca su número, sobre el techo, como lo haría una persona
+  await page.getByTestId('estante-AZUL-2').getByText('2', { exact: true }).click()
   await expect(page.getByTestId('contenido-estante')).toContainText('Martillo de una 16 oz')
 
   // Mover el martillo: el mapa y los pasos cambian; luego vuelve a su lugar

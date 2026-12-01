@@ -58,6 +58,7 @@ export function PlanoAlmacen({
       role="group"
       aria-label="Plano del almacén"
       data-testid="plano-almacen"
+      data-vista="plano"
     >
       <defs>
         <marker id="flecha-ruta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
