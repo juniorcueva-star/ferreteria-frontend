@@ -48,7 +48,7 @@ export function IndicadorConexion() {
       onClick={() => void refetch()}
       title={estado === 'sin-conexion' ? 'No se puede conectar con el servidor. Clic para reintentar.' : 'Conectado con el servidor'}
       className={cn(
-        'inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap ring-1 ring-inset',
+        'inline-flex h-9 items-center gap-2 rounded-full px-2.5 text-[13px] sm:px-3.5 font-medium whitespace-nowrap ring-1 ring-inset',
         estado === 'conectado' && 'bg-exito-claro text-exito ring-exito/20',
         estado === 'sin-conexion' && 'bg-peligro-claro text-peligro ring-peligro/20',
         estado === 'verificando' && 'bg-alerta-claro text-alerta ring-alerta/20',

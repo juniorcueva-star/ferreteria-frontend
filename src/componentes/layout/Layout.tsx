@@ -50,7 +50,7 @@ export function Layout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-borde bg-superficie px-4 lg:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-borde bg-superficie px-3 sm:gap-3 sm:px-4 lg:px-6">
           <button
             type="button"
             onClick={alternarMenu}
@@ -63,8 +63,11 @@ export function Layout() {
           <div className="hidden flex-1 md:block">
             <BusquedaGlobal />
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <ControlZoom />
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+            {/* En el celular la letra se agranda con los dedos: el control solo ocupa lugar */}
+            <div className="hidden sm:block">
+              <ControlZoom />
+            </div>
             <BotonTema />
             <IndicadorConexion />
             <CampanaAlertas />

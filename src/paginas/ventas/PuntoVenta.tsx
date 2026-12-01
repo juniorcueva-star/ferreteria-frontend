@@ -361,7 +361,7 @@ export default function PuntoVenta() {
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
         {/* Catalogo */}
-        <Tarjeta className="self-start">
+        <Tarjeta className="min-w-0 self-start">
           <div className="border-b border-borde p-4">
             <div className="flex gap-2">
               <Buscador
@@ -406,7 +406,7 @@ export default function PuntoVenta() {
                   </button>
                 ))}
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Categorías">
+              <div className="flex min-w-0 gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Categorías">
                 <button
                   type="button"
                   onClick={() => setSoloOfertas((v) => !v)}
@@ -545,7 +545,7 @@ export default function PuntoVenta() {
         </Tarjeta>
 
         {/* Carrito y cobro: en laptop queda fijo a la derecha con su propio desplazamiento */}
-        <div className="flex flex-col gap-5 xl:sticky xl:top-[5.5rem] xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto xl:pr-1">
+        <div className="flex min-w-0 flex-col gap-5 xl:sticky xl:top-[5.5rem] xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto xl:pr-1">
           <Tarjeta>
             <TituloTarjeta
               titulo={`Carrito (${carrito.length})`}
